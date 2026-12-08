@@ -37,7 +37,7 @@ h2 .n{background:var(--ink);color:var(--white);font-size:16px;padding:4px 10px}
 /* Carousel: swipe sideways through the slides. */
 .car{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .car::-webkit-scrollbar{display:none}
-.car img{flex:0 0 100%;width:100%;height:100%;object-fit:contain;scroll-snap-align:start;display:block}
+.pv.st .car img{position:relative;inset:auto;flex:0 0 100%;width:100%;height:100%;object-fit:contain;scroll-snap-align:start;display:block}
 .dots{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:6px}
 .dot{width:10px;height:10px;border-radius:50%;border:2px solid var(--ink);background:var(--white);padding:0;cursor:pointer}
 .dot.on{background:var(--yel)}
