@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>Management OS · New Adset</title>
+<title>Management OS · Winners + Testing</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,600..900&family=Manrope:wght@400;600&display=swap">
 <style>
 /* Same look as the V2 and HT share pages: paper ground with a faint grid, ink-outlined cards, hard offset shadows. */
@@ -17,23 +17,26 @@ body{background:var(--paper);color:var(--ink);font:15px/1.5 "Manrope",system-ui,
 h1{font:900 clamp(40px,7vw,76px)/.95 var(--d);font-stretch:78%;text-transform:uppercase;margin:10px 0 18px;text-wrap:balance}
 h1 mark{background:var(--yel);padding:0 .12em;box-shadow:8px 8px 0 var(--ink);color:var(--ink)}
 .lede{max-width:640px;color:var(--soft);margin:0 0 14px}
-.key{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 20px}
 .btn{font:800 12px var(--d);letter-spacing:.06em;text-transform:uppercase;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);padding:8px 11px;cursor:pointer;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;gap:6px;background:var(--white)}
 .btn svg{width:15px;height:15px}
 .btn.open{background:var(--yel)}
 .btn.done{background:var(--green);color:var(--white)}
 .btn:focus-visible,.dot:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-h2{font:900 28px var(--d);font-stretch:80%;text-transform:uppercase;margin:48px 0 18px;display:flex;align-items:center;gap:12px}
+h2{font:900 30px var(--d);font-stretch:80%;text-transform:uppercase;margin:56px 0 8px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 h2 .n{background:var(--ink);color:var(--white);font-size:16px;padding:4px 10px}
+.gnote{color:var(--soft);margin:0 0 20px;max-width:680px}
+.gnote b{color:var(--ink)}
+.gbtn{margin:0 0 22px}
 /* Desktop: two ads side by side. */
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 30px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 30px;align-items:start}
 .card{background:var(--card);border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
 .pv{position:relative;width:100%;aspect-ratio:9/16;overflow:hidden;background:#000}
 .pv.st{aspect-ratio:4/5;background:#eee}
 .pv.st img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
 .pv iframe{position:absolute;left:0;top:0;width:540px;height:960px;border:0;transform-origin:0 0;display:block}
-.pv.wait{display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(45deg,#1f1f1f 0 18px,#262626 18px 36px)}
-.pv.wait span{font:900 26px/1.1 var(--d);font-stretch:80%;text-transform:uppercase;color:var(--yel);text-align:center;padding:0 24px}
+.pv.miss{background:#1f1f1f}
+.pv.miss img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:.4}
+.pv.miss .lab{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font:900 26px/1.1 var(--d);font-stretch:80%;text-transform:uppercase;color:var(--yel);padding:0 20px}
 /* Carousel: swipe sideways through the slides. */
 .car{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .car::-webkit-scrollbar{display:none}
@@ -44,117 +47,145 @@ h2 .n{background:var(--ink);color:var(--white);font-size:16px;padding:4px 10px}
 .meta{padding:14px 16px 16px;border-top:3px solid var(--ink)}
 .row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .name{font:900 24px/1.05 var(--d);font-stretch:82%;text-transform:uppercase}
-.tag{font:800 11px var(--d);letter-spacing:.1em;text-transform:uppercase;padding:3px 7px;border:2px solid var(--ink)}
-.tag.proven{background:var(--yel)}.tag.new{background:var(--green);color:var(--white)}
+.kind{font:800 11px var(--d);letter-spacing:.1em;text-transform:uppercase;padding:3px 7px;border:2px solid var(--ink);background:var(--white)}
 .idx{margin-left:auto;font:800 12px var(--d);color:var(--soft);letter-spacing:.08em}
 .note{font-size:14px;color:var(--soft);margin-top:6px}
 .links{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
 footer{margin-top:50px;color:var(--soft);font-size:13px}
+.total{font-size:22px;margin:6px 0 18px}.total b{font-size:30px}.total span{opacity:.6;font-size:16px;margin-left:6px}
 /* Phone: one ad per screen; swipe up for the next one. */
 @media (max-width:700px){
   html{scroll-snap-type:y mandatory}
   .wrap{padding-top:28px}
-  .hero{scroll-snap-align:start;min-height:60svh}
-  h2{margin:28px 0 12px}
+  .hero,.ghead{scroll-snap-align:start}
+  .hero{min-height:60svh}
+  h2{margin:32px 0 8px}
   .grid{grid-template-columns:1fr;gap:0}
   .slot{scroll-snap-align:start;min-height:100svh;display:flex;align-items:center;justify-content:center;padding:12px 0}
   .card{width:min(100%,calc((100svh - 190px) * 9 / 16));box-shadow:6px 6px 0 var(--ink)}
   .name{font-size:20px}
   .note{font-size:13px}
 }
-.total{font-size:22px;margin:6px 0 18px}.total b{font-size:30px}.total span{opacity:.6;font-size:16px;margin-left:6px}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="hero">
-    <div class="kick">The Scaling Engine · Alex Yanovsky</div>
-    <h1>Management OS <mark>New Adset</mark></h1>
-    <p class="lede">The ads for the new Management OS adset. Press play to watch any ad right here, or copy its link.</p>
+    <div class="kick">The Scaling Engine · Management OS</div>
+    <h1>Winners <mark>+ Testing</mark></h1>
+    <p class="lede">The ads for the two new campaigns. <b>Winners</b>: 17 proven ads, one ad per ad set. <b>Testing</b>: two test groups of 10 ads, one ad set each. Press play to watch any ad right here, or copy its link.</p>
     <p class="total">Total ads: <b id="n0"></b> <span id="n0s"></span></p>
     <button class="btn" id="all"></button>
   </div>
-  <h2>The videos <span class="n" id="n1"></span></h2>
-  <div class="grid" id="g1"></div>
-  <h2>The statics <span class="n" id="n2"></span></h2>
-  <div class="grid" id="g2"></div>
+  <div id="groups"></div>
   <footer>Every link is public: anyone with the link can watch, no Google sign-in needed.</footer>
 </div>
 <script>
-// Picks from Elan's Dec 8 list, as Ace confirmed. Out: How I Opened 700 Locations - V3 (B-roll ad, caused back-end problems), BR Story #1.
-// [name, Drive file id (null = link still to come), tag, note]
-const ADS = [
-  ["9007 V2", "1jq4x6p15p6pHCzpfb0vS04zhFldqjdRP", "proven", "9007, new version"],
-  ["Alex AI 3 LT", "1gahooa4F5tnZNtpSyydw3GrPqdjR7-E6", "proven", "AI Alex"],
-  ["3000E", "1xSRz577n0OtC0cEm70Eey47fYJfU5Q2a", "proven", "3000 series"],
-  ["ORG 9 V2", "1yl8I7hYjJEm7ZVikKJqIs_QCd-zMmN0U", "proven", "You don’t manage the business, the systems do"],
-  ["Liron Interview", "1gbsa41JHzFuhXHu2jwQ7vHquSYfRYN7t", "proven", "Student interview · Liron"],
-  ["9003 V2", "1H-pO3KJLWL69ToBUdreeh_Vb517S0IcJ", "new", "Hook: Biggest mistakes of restaurant owners"],
-  ["Alex Ai 8 - LT Locations", "1epAOJ-Rwr_Q-j93tOOfmAC2j5sGtbkbI", "new", "AI Alex · locations"],
-  ["Alex Ai 15 - Caller LT", "1kyBw6qhzgnpx5_7Z-JuKpkbbvhwX72T4", "new", "AI Alex · caller"],
-  ["ORG 32 - Animated", "1_luaSVQYCdxiYc9VesKzJCE4rsnHDf2f", "new", "Animated paper-desk reel"],
-  ["B&A #4", "1-RO3mg9LUU1A3awk_gO-4yfr-WQvEGKz", "proven", "Before & after"],
-  ["Almaty 2", "1yt00_CESXj_AswphuBS_yhHjDyBGr-A2", "proven", "Student story · Almaty"],
-  ["ORG 34", "1hrPfO48GujvYnEEy-qA0DT200Dw5KTCa", "new", "Alex + Elan boardwalk · the 3 things behind 700 stores"],
-];
-// [name, Drive id, image(s) in this repo, tag, note, Drive folder id for carousels]
-const STATICS = [
-  ["Static #1", "1QF_kAEU5892cph1PPjIJybtvRTscqrmE", ["statics/s1.jpg"], "proven", "How I opened 700 locations"],
-  ["Static #46 _ LT _ Alex Headline", "1z8XyfViz2-n4W9W_7KyuBX-86RVeASwp", ["statics/s46.jpg"], "proven", "I scaled to 735 restaurants in 6 years"],
-  ["Static #17 | 2 Kinds of Owners", "1CWJ5aM7pP3O-ZTsUPToz6HXBwYTDeFT5", ["statics/s17.jpg"], "proven", "Working in vs working on"],
-  ["Static #27 _ Alex + Wesley 5X Revenue", "1Zk6Gqm8AG8bJBC1dq1i-e_U2DGZc8b9S", ["statics/s27.jpg"], "new", "Wesley went from $2.9M to $20M"],
-  ["Static #99 _ LT _ Box _ Falls Apart Without You", "1MWP9b_zA6nSFxqb_Oa8R-h7QzkUZDEDG", ["statics/s99.jpg"], "new", "Box style · does it fall apart when you’re not there?"],
-  ["STATIC #7 V2", "1vIZ9Hy188wuU-GcJPuRNwCxEr8fqOTeI", ["statics/s7v2.jpg"], "proven", "The proven blueprint behind 735 restaurants"],
-  ["C5 - Alex Story", null, [1,2,3,4,5,6].map((i) => `statics/c5-${i}.jpg`), "proven", "Carousel · 6 slides, swipe sideways", "1Bnsgn1SdPQRzoyc4RSUX76tziABtbIEV"],
+// Ads exactly as listed in the Dec 8 plan to Rami. Kinds: v = video, s = static, c = carousel (Drive folder), x = Drive file not found yet.
+// [name, kind, Drive id (folder id for carousels), image(s) in this repo, note]
+const GROUPS = [
+  { key: "w", title: "Winners", sub: "CBO · $200/day · Core + Europe + Gulf · one ad per ad set, existing post IDs",
+    note: "Every ad here has made at least 3 sales at $100 or less per sale.",
+    ads: [
+      ["Almaty 2", "v", "1yt00_CESXj_AswphuBS_yhHjDyBGr-A2"],
+      ["ORG 9", "v", "1hEuNZYHREbZNt4S0DGE-p9cSx8TuiHa4"],
+      ["ORG 16", "v", "14DgqnMDJaab37-5Jc1iDOrjmezuVjnH5"],
+      ["Almaty 1", "v", "15stPkmweOkNOby6hizs6LV5WydRRRU-9"],
+      ["Static #1", "s", "1QF_kAEU5892cph1PPjIJybtvRTscqrmE", ["statics/s1.jpg"]],
+      ["3000E", "v", "1xSRz577n0OtC0cEm70Eey47fYJfU5Q2a"],
+      ["9008", "v", "1V6zHxMbH1kZQpiD8mUe1FeDH2H_9UAlo"],
+      ["ORG 4", "v", "1eHMjPCWaxUe9qQcb7wy0C7r9Pt23z0Zp"],
+      ["Static #17 | 2 Kinds of Owners", "s", "1CWJ5aM7pP3O-ZTsUPToz6HXBwYTDeFT5", ["statics/s17.jpg"]],
+      ["Liron Interview", "v", "1gbsa41JHzFuhXHu2jwQ7vHquSYfRYN7t"],
+      ["3000A", "v", "1qFMTko7ILXWTsg6pj-VsaT4OtgtrFyK0"],
+      ["STATIC #7 V2", "s", "1vIZ9Hy188wuU-GcJPuRNwCxEr8fqOTeI", ["statics/s7v2.jpg"]],
+      ["C5 - Alex Story", "c", "1Bnsgn1SdPQRzoyc4RSUX76tziABtbIEV", [1, 2, 3, 4, 5, 6].map((i) => `statics/c5-${i}.jpg`), "Carousel · 6 slides, swipe sideways"],
+      ["ORG 9 - Cut", "x", null, ["statics/org9cut-thumb.jpg"], "Not in the Drive yet · link needed"],
+      ["7006", "v", "1WvWsbjdB8s2D3hHA7hWdsai9CZGzVDYK"],
+      ["7000", "v", "1etsm8VKtjB_RLcJi2_ML_Xg40dIHxwIm"],
+      ["Static #4", "s", "1IExF7wzcr6YfwSYnndaMXtDT8badr26i", ["statics/s4.jpg"]],
+    ] },
+  { key: "t1", title: "Test group 1", sub: "ABO · $50/day · 14 days",
+    note: "Ads that never got a real budget but already made a sale or two on very little money.",
+    ads: [
+      ["Alex AI 3", "v", "1gahooa4F5tnZNtpSyydw3GrPqdjR7-E6"],
+      ["B&A #4", "v", "1-RO3mg9LUU1A3awk_gO-4yfr-WQvEGKz"],
+      ["Albi Interview", "v", "1rwZJ4MZ8AtyTjFRvOtuWnVrWW2btMGON"],
+      ["Static #73 _ LT _ Alex Location Image", "s", "1YRE8awAGIJURvP2SnBBBdguXm9dYV8E0", ["statics/s73.jpg"]],
+      ["Static #46 _ LT _ Alex Headline", "s", "1z8XyfViz2-n4W9W_7KyuBX-86RVeASwp", ["statics/s46.jpg"]],
+      ["ORG 34", "v", "1hrPfO48GujvYnEEy-qA0DT200Dw5KTCa"],
+      ["9019 V2", "v", "1bg325AfeGxwG8vw_jcwNRO0xJr2qIqMG"],
+      ["How I Opened 700 Locations - V3", "x", null, ["statics/v3-thumb.jpg"], "Not in the Drive yet · link needed"],
+      ["BR Story #1", "v", "1J8V7QtEfFtBJQnpg-5qI3_xtOz_CjvK5"],
+      ["ORG 32 - Animated", "v", "1_luaSVQYCdxiYc9VesKzJCE4rsnHDf2f"],
+    ] },
+  { key: "t2", title: "Test group 2", sub: "ABO · $50/day · 14 days",
+    note: "Ace’s new-style ads that have basically never run.",
+    ads: [
+      ["9003 V2", "v", "1H-pO3KJLWL69ToBUdreeh_Vb517S0IcJ"],
+      ["ORG 33", "v", "170sSXTRtfoQkBEy152CHLCWcImfbePER"],
+      ["9020 V2", "v", "1SCjOqr4qKLa5J5LhRGGUlji02Ssd5Rg2"],
+      ["9011 V2", "v", "1tcWHVb2pmloavC2poDNkx6X26dAN4mX2"],
+      ["9012 V2", "v", "1Yjv8HwBQmXP3U689ihdA4k6SW1BQIYwY"],
+      ["ORG 4 V2", "v", "1yo0sLh7AzB0PjUXhvWDL6tw0C4eHTjfd"],
+      ["Static #98 _ LT _ Box _ Step-By-Step System", "s", "1KKYSdihQCNNXcg4oyDmlCqbOpK8ESnGa", ["statics/s98.jpg"]],
+      ["Static #99 _ LT _ Box _ Falls Apart Without You", "s", "1MWP9b_zA6nSFxqb_Oa8R-h7QzkUZDEDG", ["statics/s99.jpg"]],
+      ["Static #100 _ LT _ Box _ Day Off Phone", "s", "1PPo6rmxkrglCBuLLgjDcSj7OMBo-kVAa", ["statics/s100.jpg"]],
+      ["Static #22 _ Read This If You're A Restaurant Owner V2", "s", "1wM6Om7zqNoFpFFUHOeVkWPQJZGx3sHmH", ["statics/s22-v2.png"]],
+    ] },
 ];
 const COPY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg>';
-const link = (id) => "https://drive.google.com/file/d/" + id + "/view?usp=sharing";
-const folder = (id) => "https://drive.google.com/drive/folders/" + id + "?usp=sharing";
+const fileLink = (id) => "https://drive.google.com/file/d/" + id + "/view?usp=sharing";
+const folderLink = (id) => "https://drive.google.com/drive/folders/" + id + "?usp=sharing";
+const urlOf = ([, k, id]) => (k === "x" ? null : k === "c" ? folderLink(id) : fileLink(id));
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
-const tagH = (t) => `<span class="tag ${t}">${t === "proven" ? "Proven" : "New"}</span>`;
-const linksH = (url, name) => url
-  ? `<div class="links"><a class="btn open" href="${url}" target="_blank" rel="noopener">Open in Drive</a><button class="btn copy" data-url="${url}" aria-label="Copy Drive link for ${esc(name)}">${COPY}<span>Copy link</span></button></div>`
-  : "";
-const meta = (name, tag, note, i, n, url) => `<div class="meta">
-      <div class="row"><span class="name">${esc(name)}</span><span class="idx">${i} / ${n}</span></div>
-      <div class="note">${esc(note)}</div>${linksH(url, name)}</div>`;
-const v = ADS.map(([name, id, tag, note], i) => `<div class="slot"><article class="card">
-    ${id ? `<div class="pv"><iframe loading="lazy" src="https://drive.google.com/file/d/${id}/preview" allow="autoplay; fullscreen" allowfullscreen title="${esc(name)}"></iframe></div>`
-         : `<div class="pv wait"><span>Link coming soon</span></div>`}
-    ${meta(name, tag, note, i + 1, ADS.length, id && link(id))}</article></div>`);
-document.getElementById("g1").innerHTML = v.join("");
-const s = STATICS.map(([name, id, imgs, tag, note, fid], i) => {
-  const pic = imgs.length > 1
-    ? `<div class="car">${imgs.map((src, j) => `<img loading="lazy" src="${src}" alt="${esc(name)} slide ${j + 1}">`).join("")}</div><div class="dots">${imgs.map((_, j) => `<button class="dot${j ? "" : " on"}" aria-label="Slide ${j + 1}"></button>`).join("")}</div>`
-    : `<img loading="lazy" src="${imgs[0]}" alt="${esc(name)}">`;
-  return `<div class="slot"><article class="card"><div class="pv st">${pic}</div>
-    ${meta(name, tag, note, i + 1, STATICS.length, id ? link(id) : folder(fid))}</article></div>`;
-});
-document.getElementById("g2").innerHTML = s.join("");
-const live = ADS.filter((a) => a[1]);
-const urls = [...live.map(([n, id]) => n + ": " + link(id)), ...STATICS.map(([n, id, , , , fid]) => n + ": " + (id ? link(id) : folder(fid)))];
-const total = ADS.length + STATICS.length;
-document.getElementById("n1").textContent = ADS.length;
-document.getElementById("n2").textContent = STATICS.length;
-document.getElementById("n0").textContent = total;
-document.getElementById("n0s").textContent = `(${ADS.length} videos + ${STATICS.length} statics)`;
+const KIND = { v: "Video", s: "Static", c: "Carousel", x: "Missing" };
+const preview = ([name, k, id, imgs]) => {
+  if (k === "v") return `<div class="pv"><iframe loading="lazy" src="https://drive.google.com/file/d/${id}/preview" allow="autoplay; fullscreen" allowfullscreen title="${esc(name)}"></iframe></div>`;
+  if (k === "c") return `<div class="pv st"><div class="car">${imgs.map((src, j) => `<img loading="lazy" src="${src}" alt="${esc(name)} slide ${j + 1}">`).join("")}</div><div class="dots">${imgs.map((_, j) => `<button class="dot${j ? "" : " on"}" aria-label="Slide ${j + 1}"></button>`).join("")}</div></div>`;
+  if (k === "x") return `<div class="pv st miss"><img loading="lazy" src="${imgs[0]}" alt=""><span class="lab">Link needed</span></div>`;
+  return `<div class="pv st"><img loading="lazy" src="${imgs[0]}" alt="${esc(name)}"></div>`;
+};
+const cardH = (ad, i, n) => {
+  const [name, k, , , note] = ad; const url = urlOf(ad);
+  return `<div class="slot"><article class="card">${preview(ad)}
+    <div class="meta">
+      <div class="row"><span class="name">${esc(name)}</span><span class="kind">${KIND[k]}</span><span class="idx">${i + 1} / ${n}</span></div>
+      ${note ? `<div class="note">${esc(note)}</div>` : ""}
+      ${url ? `<div class="links"><a class="btn open" href="${url}" target="_blank" rel="noopener">Open in Drive</a><button class="btn copy" data-url="${url}" aria-label="Copy Drive link for ${esc(name)}">${COPY}<span>Copy link</span></button></div>` : ""}
+    </div></article></div>`;
+};
+const listText = (ads) => ads.filter(urlOf).map((a) => a[0] + ": " + urlOf(a)).join("\n");
+document.getElementById("groups").innerHTML = GROUPS.map((g) => {
+  const n = g.ads.filter(urlOf).length;
+  return `<div class="ghead"><h2>${g.title} <span class="n">${g.ads.length}</span></h2>
+    <p class="gnote"><b>${g.sub}.</b> ${g.note}</p>
+    <button class="btn gbtn copyg" data-g="${g.key}">${COPY}<span>Copy ${n} links</span></button></div>
+    <div class="grid">${g.ads.map((a, i) => cardH(a, i, g.ads.length)).join("")}</div>`;
+}).join("");
+const ALL = GROUPS.flatMap((g) => g.ads);
+const linked = ALL.filter(urlOf).length;
+document.getElementById("n0").textContent = ALL.length;
+document.getElementById("n0s").textContent = `(${GROUPS.map((g) => g.ads.length + " " + g.title.toLowerCase()).join(" + ")})`;
 const allBtn = document.getElementById("all");
-allBtn.innerHTML = `${COPY}<span>Copy all ${urls.length} links</span>`;
+allBtn.innerHTML = `${COPY}<span>Copy all ${linked} links</span>`;
 const flash = (b, t) => { const sp = b.querySelector("span"); const o = sp.textContent; sp.textContent = t; b.classList.add("done"); setTimeout(() => { sp.textContent = o; b.classList.remove("done"); }, 1600); };
 const copy = async (text, b) => { try { await navigator.clipboard.writeText(text); flash(b, "Copied"); } catch (e) { const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select(); let ok = false; try { ok = document.execCommand("copy"); } catch (_) {} ta.remove(); flash(b, ok ? "Copied" : "Copy failed"); } };
 document.querySelectorAll(".copy").forEach((b) => b.addEventListener("click", () => copy(b.dataset.url, b)));
-allBtn.addEventListener("click", () => copy(urls.join("\n"), allBtn));
+document.querySelectorAll(".copyg").forEach((b) => b.addEventListener("click", () => { const g = GROUPS.find((x) => x.key === b.dataset.g); copy(g.title + "\n" + listText(g.ads), b); }));
+allBtn.addEventListener("click", () => copy(GROUPS.map((g) => g.title + "\n" + listText(g.ads)).join("\n\n"), allBtn));
 // Carousel dots follow the swipe; tapping a dot jumps to that slide.
 document.querySelectorAll(".car").forEach((car) => {
   const dots = [...car.nextElementSibling.children];
   const on = () => { const k = Math.round(car.scrollLeft / car.clientWidth); dots.forEach((d, j) => d.classList.toggle("on", j === k)); };
   car.addEventListener("scroll", on, { passive: true });
-  dots.forEach((d, j) => d.addEventListener("click", () => car.scrollTo({ left: j * car.clientWidth })));
+  dots.forEach((d, j) => d.addEventListener("click", () => { car.scrollTo({ left: j * car.clientWidth }); on(); }));
 });
 // Drive's player is drawn at 540x960 and scaled to the card.
-const fit = () => document.querySelectorAll(".pv:not(.st):not(.wait)").forEach((p) => { p.firstElementChild.style.transform = "scale(" + p.clientWidth / 540 + ")"; });
+const players = () => document.querySelectorAll(".pv:not(.st)");
+const fit = () => players().forEach((p) => { p.firstElementChild.style.transform = "scale(" + p.clientWidth / 540 + ")"; });
 fit(); addEventListener("resize", fit);
-if (window.ResizeObserver) { const ro = new ResizeObserver(fit); document.querySelectorAll(".pv:not(.st):not(.wait)").forEach((p) => ro.observe(p)); }
+if (window.ResizeObserver) { const ro = new ResizeObserver(fit); players().forEach((p) => ro.observe(p)); }
 </script>
 </body>
 </html>
