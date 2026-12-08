@@ -150,7 +150,7 @@ document.querySelectorAll(".car").forEach((car) => {
   const dots = [...car.nextElementSibling.children];
   const on = () => { const k = Math.round(car.scrollLeft / car.clientWidth); dots.forEach((d, j) => d.classList.toggle("on", j === k)); };
   car.addEventListener("scroll", on, { passive: true });
-  dots.forEach((d, j) => d.addEventListener("click", () => car.scrollTo({ left: j * car.clientWidth, behavior: "smooth" })));
+  dots.forEach((d, j) => d.addEventListener("click", () => car.scrollTo({ left: j * car.clientWidth })));
 });
 // Drive's player is drawn at 540x960 and scaled to the card.
 const fit = () => document.querySelectorAll(".pv:not(.st):not(.wait)").forEach((p) => { p.firstElementChild.style.transform = "scale(" + p.clientWidth / 540 + ")"; });
